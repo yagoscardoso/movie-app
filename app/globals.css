@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background-color: #f9fafb;
+  color: #111827;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container para alinhar Busca e Favoritos lado a lado */
+.navContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* O novo botão alaranjado sugerido */
+.navFavBtn {
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  color: #f97316; /* Laranja vibrante */
+  border: 2px solid #f97316;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.navFavBtn:hover {
+  background: #fff7ed;
+  transform: translateY(-2px);
+}
+
+/* Quando a aba de favoritos está ativa */
+.navFavBtnActive {
+  background: #f97316;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+/* Estilo para quando não há favoritos */
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #fff;
+  border-radius: 16px;
+  border: 2px dashed #e5e7eb;
+}
+
+.backBtn {
+  margin-top: 1rem;
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Ajuste responsivo para telas menores */
+@media (max-width: 768px) {
+  .navContainer {
+    flex-direction: column;
+    width: 100%;
+  }
+  .searchForm {
+    width: 100%;
+  }
+  .navFavBtn {
+    width: 100%;
+  }
+}
